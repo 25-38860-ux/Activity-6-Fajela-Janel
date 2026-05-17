@@ -1,0 +1,171 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# This is the student management system application
+students = []
+def add_student():
+    name = entry_name.get()
+    sid = entry_id.get()
+    email = entry_email.get()
+    phone = entry_phone.get()
+    course = entry_course.get()
+    year = entry_year.get()
+
+# Validation to ensure all fields are filled
+    if name == "" or sid =="" or email =="" or phone == "" or course == "" or year =="":
+        messagebox.showerror("Error", "All fields are required!")
+        return
+    
+    student = {
+        "name": name,
+        "id": sid,
+        "email": email,
+        "phone": phone,
+        "course": course,
+        "year": year
+    }
+    students.append(student)
+
+    display_students()
+    clear_fields()
+
+def display_students():
+    text_area.delete(1.0, tk.END)
+    count = 1
+
+    for s in students:
+        text_area.insert(tk.END, "="*60 + "\n")
+        text_area.insert(tk.END, f"STUDENT #{count}\n")
+        text_area.insert(tk.END, "="*60 + "\n")
+        text_area.insert(tk.END, f"Name: {s['name']}\n")
+        text_area.insert(tk.END, f"Student ID: {s['id']}\n")
+        text_area.insert(tk.END, f"Email: {s['email']}\n")
+        text_area.insert(tk.END, f"Phone: {s['phone']}\n")
+        text_area.insert(tk.END, f"Course: {s['course']}\n")
+        text_area.insert(tk.END, f"Year Level: {s['year']}\n\n")
+        count += 1
+
+def clear_fields():
+    entry_name.delete(0, tk.END)
+    entry_id.delete(0, tk.END)
+    entry_email.delete(0, tk.END)
+    entry_phone.delete(0, tk.END)
+    entry_course.delete(0, tk.END)
+    entry_year.delete(0, tk.END)
+
+#This is the main window setup
+window = tk.Tk()
+window.title("Student Management System")
+window.geometry("700x800")
+window.resizable(True, True)
+window.configure(bg="purple")
+
+#This is the title label
+title = tk.Label(
+    window,
+    text="Student Management System",
+    font=("Arial", 25, "bold"),
+    bg="purple",
+    fg="white"
+)
+title.pack(pady=20)
+
+#This is the form for student information
+form_frame = tk.Frame(window, bg="purple")
+form_frame.pack(pady=10)
+
+labels = [
+    "Student Name",
+    "Student ID",
+    "Email",
+    "Phone",
+    "Course",
+    "Year Level"
+]
+
+entries = []
+for i, text in enumerate (labels):
+    label= tk.Label(
+        form_frame,
+        text=text + ":",
+        font=("Arial", 14),
+        bg="purple",
+        fg="pink"
+    )
+
+    label.grid(row=i, column=0, padx=10, pady=10, sticky="e")
+
+    entry= tk.Entry(
+        form_frame,
+        font=("Arial", 14),
+        width=30
+    )
+    entry.grid(row=i, column=1, padx=10, pady=10)
+    entries.append(entry)
+
+entry_name = entries[0]
+entry_id = entries[1]
+entry_email = entries[2]
+entry_phone = entries[3]
+entry_course = entries[4]
+entry_year = entries[5]
+
+#This is the button to add student
+button_frame = tk.Frame(window, bg="purple")
+button_frame.pack(pady=10)
+
+add_button = tk.Button(
+    button_frame,
+    text="Add Student",
+    font=("Arial", 14),
+    bg="blue",
+    fg="white",
+    width=20,
+    command=add_student
+)
+
+add_button.grid(row=0, column=0, padx=10)
+
+clear_button = tk.Button(
+    button_frame,
+    text="Clear Fields",
+    font=("Arial", 14),
+    bg="red",
+    fg="white",
+    width=20,
+    command=clear_fields
+)
+
+clear_button.grid(row=0, column=1, padx=10)
+
+#This is the text area to display students
+list_label = tk.Label(
+    window,
+    text="Student List",
+    font=("Arial", 16, "bold"),
+    bg="purple",
+    fg="white"
+)
+
+list_label.pack(pady=10)
+
+#This is the text area with scrollbar to display students
+text_frame = tk.Frame(window, bg="purple")
+text_frame.pack()
+
+scrollbar = tk.Scrollbar(text_frame)
+scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+
+text_area = tk.Text(
+    text_frame,
+    font=("Arial", 12),
+    width=80,
+    height=20,
+    yscrollcommand=scrollbar.set
+)
+
+text_area.pack()
+scrollbar.config(command=text_area.yview)
+
+#This is the main loop to run the application
+window.mainloop()
